@@ -336,3 +336,16 @@ strong { font-weight: 700; }
 @media (min-width: 720px) {
   .sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+
+.hero::after{content:"";position:absolute;inset:24% 37% 30%;pointer-events:none;
+  background:linear-gradient(white,white) left top,linear-gradient(white,white) left bottom,linear-gradient(white,white) right top,linear-gradient(white,white) right bottom,linear-gradient(white,white) left top,linear-gradient(white,white) left bottom,linear-gradient(white,white) right top,linear-gradient(white,white) right bottom;
+  background-size:13px 1.5px,13px 1.5px,13px 1.5px,13px 1.5px,1.5px 13px,1.5px 13px,1.5px 13px,1.5px 13px;background-repeat:no-repeat;opacity:.84}
+.hud span,.hero figcaption{background:#191617a6;border-radius:6px;font-size:12px}
+.hud span{letter-spacing:.1em;font-weight:700}
+.title{font-size:clamp(34px,10.4vw,54px);letter-spacing:-.055em;margin-top:22px}
+.lede-home{word-break:keep-all;line-height:1.6}
+.roll{margin-top:22px}
+.mission{margin-top:22px;background:linear-gradient(116deg,#352c21,#232022);border:1px solid #ffc47155;color:#fff2dc;word-break:keep-all}
+.mission .note-k{color:#ffda81;font-size:16px;margin-bottom:10px}
+.mission .xlink{color:#ffda81}

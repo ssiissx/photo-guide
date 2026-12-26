@@ -370,6 +370,19 @@ strong { font-weight: 700; }
   .sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
+
+.hero::after{content:"";position:absolute;inset:24% 37% 30%;pointer-events:none;
+  background:linear-gradient(white,white) left top,linear-gradient(white,white) left bottom,linear-gradient(white,white) right top,linear-gradient(white,white) right bottom,linear-gradient(white,white) left top,linear-gradient(white,white) left bottom,linear-gradient(white,white) right top,linear-gradient(white,white) right bottom;
+  background-size:13px 1.5px,13px 1.5px,13px 1.5px,13px 1.5px,1.5px 13px,1.5px 13px,1.5px 13px,1.5px 13px;background-repeat:no-repeat;opacity:.84}
+.hud span,.hero figcaption{background:#191617a6;border-radius:6px;font-size:12px}
+.hud span{letter-spacing:.1em;font-weight:700}
+.title{font-size:clamp(34px,10.4vw,54px);letter-spacing:-.055em;margin-top:22px}
+.lede-home{word-break:keep-all;line-height:1.6}
+.roll{margin-top:22px}
+.mission{margin-top:22px;background:linear-gradient(116deg,#352c21,#232022);border:1px solid #ffc47155;color:#fff2dc;word-break:keep-all}
+.mission .note-k{color:#ffda81;font-size:16px;margin-bottom:10px}
+.mission .xlink{color:#ffda81}
+
 </style>
 </head>
 <body>
@@ -2586,16 +2599,24 @@ function renderHome() {
   const cont = last && valid(last) && !['home', 'theory', 'cases', 'check'].includes(last) ? last : 'intro';
   const readCount = [...READ].filter(x => CH[x] || CASE[x]).length;
   const cells = [...ORDER, ...CASES.map(c => c.id)].map(id => `<i class="${READ.has(id) ? 'on' : ''}"></i>`).join('');
+  const today = new Date();
+  const day = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000);
+  const mission = CASES[day % CASES.length];
   const tip = DAILY[Math.floor(Math.random() * DAILY.length)];
   const PART_PIC = { p0: 'cover', p1: 'daylight', p2: 's13', p3: 'thirds_good', p4: 's01', p5: 's06' };
   const thumb = k => (SC[k] ? SC[k]() : CS[k].good()).replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ');
   const tocRow = (pic, t, d, go, c) => `<li><button type="button" data-${go[0]}="${go[1]}"><span class="th">${thumb(pic)}</span><span><b>${t}</b><small>${d}</small></span><em>${c}</em></button></li>`;
-  return `<figure class="hero">${SC.cover()}<div class="hud" aria-hidden="true"><span>사진 잘 찍는 법</span><span>1×</span></div><figcaption>해가 지기 20분 전, 측광에서 역광으로</figcaption></figure>
+  return `<figure class="hero">${SC.cover()}<div class="hud" aria-hidden="true"><span>GOLDEN HOUR</span><span>1×</span></div><figcaption>해가 지기 20분 전, 측광에서 역광으로</figcaption></figure>
     <h1 class="title">사진 잘 찍는 법</h1>
     <p class="lede-home">아이폰으로 떠나는 여행 사진. 빛·노출·구도·화각·색 이론 ${ORDER.length}편과 상황별 ${CASES.length}편.</p>
     <button type="button" class="shoot" data-go="${cont}"><span class="shutter"><i>${icon('player-play')}</i></span>
       <span><b>${cont === 'intro' ? '처음부터 읽기' : '이어서 읽기'}</b><small>${label(cont)}</small></span></button>
     <div class="roll"><p><span>읽은 편</span><b>${readCount} / ${TOTAL}</b></p><div class="cells" role="img" aria-label="${TOTAL}편 중 ${readCount}편 읽음">${cells}</div></div>
+    <aside class="note mission">
+      <span class="note-k">오늘의 촬영 미션 · ${mission.title}</span>
+      ${inline(mission.fix[0])}
+      <button class="xlink" style="display:block;margin-top:12px;min-height:44px" data-go="${mission.id}">촬영 예시와 해설 보기 →</button>
+    </aside>
     <section class="toc"><h2 class="h2">차례</h2><ul>
       ${PARTS.map(p => tocRow(PART_PIC[p.id], partName(p), p.desc, ['go', p.ch[0]], p.ch.length + '편')).join('')}
       ${tocRow('s07', '상황별 케이스', '여행지에서 바로 꺼내 보는 14가지 장면', ['tab', 'cases'], CASES.length + '편')}

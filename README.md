@@ -34,10 +34,24 @@ python tools/make_icons.py             # 아이콘을 바꿨을 때
 python build.py <tabler-icons>/icons/outline
 ```
 
-`build.py`에는 [Tabler Icons](https://tabler.io/icons)(MIT)의 outline SVG 폴더 경로를 넘깁니다 (`npm install @tabler/icons`).
+`build.py`에는 [Tabler Icons](https://tabler.io/icons)(MIT)의 outline SVG 폴더 경로를 넘깁니다 (`npm install @tabler/icons@3.62.0`).
 
 ## 라이선스
 
 - 글꼴: IBM Plex Sans KR. SIL Open Font License 1.1이며 원문은 `fonts/OFL-ibmplexsanskr.txt`에 있습니다.
 - 아이콘: Tabler Icons (MIT).
 - 사진은 쓰지 않았습니다. 사진가는 이름과 특징으로만 소개합니다.
+
+## 매일 달라지는 촬영 미션
+
+홈에서 오늘 실습할 촬영 방법을 한 가지 제안합니다. 예시와 해설을 누르면 해당 상황의 촬영 가이드로 이동합니다. 기기 날짜를 기준으로 매일 다음 장면이 나옵니다.
+
+### 모바일 동작 확인
+
+저장소 루트에서 Python과 Chromium으로 실행합니다.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/mobile.py
+```
