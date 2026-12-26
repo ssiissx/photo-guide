@@ -1,5 +1,5 @@
 /* Offline copy of the photo guide. build.py fills in the version and the file list. */
-const CACHE = 'photo-guide-609c8800f3';
+const CACHE = 'photo-guide-f09f689999';
 const ASSETS = [
   "./",
   "index.html",
