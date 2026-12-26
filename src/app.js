@@ -286,6 +286,9 @@ function renderHome() {
   const cont = last && valid(last) && !['home', 'theory', 'cases', 'check'].includes(last) ? last : 'intro';
   const readCount = [...READ].filter(x => CH[x] || CASE[x]).length;
   const cells = [...ORDER, ...CASES.map(c => c.id)].map(id => `<i class="${READ.has(id) ? 'on' : ''}"></i>`).join('');
+  const today = new Date();
+  const day = Math.floor(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) / 86400000);
+  const mission = CASES[day % CASES.length];
   const tip = DAILY[Math.floor(Math.random() * DAILY.length)];
   const PART_PIC = { p0: 'cover', p1: 'daylight', p2: 's13', p3: 'thirds_good', p4: 's01', p5: 's06' };
   const thumb = k => (SC[k] ? SC[k]() : CS[k].good()).replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ');
@@ -296,6 +299,11 @@ function renderHome() {
     <button type="button" class="shoot" data-go="${cont}"><span class="shutter"><i>${icon('player-play')}</i></span>
       <span><b>${cont === 'intro' ? '처음부터 읽기' : '이어서 읽기'}</b><small>${label(cont)}</small></span></button>
     <div class="roll"><p><span>읽은 편</span><b>${readCount} / ${TOTAL}</b></p><div class="cells" role="img" aria-label="${TOTAL}편 중 ${readCount}편 읽음">${cells}</div></div>
+    <aside class="note" style="margin-top:24px">
+      <span class="note-k">오늘의 촬영 미션 · ${mission.title}</span>
+      ${inline(mission.fix[0])}
+      <button class="xlink" style="display:block;margin-top:12px;min-height:44px" data-go="${mission.id}">촬영 예시와 해설 보기 →</button>
+    </aside>
     <section class="toc"><h2 class="h2">차례</h2><ul>
       ${PARTS.map(p => tocRow(PART_PIC[p.id], partName(p), p.desc, ['go', p.ch[0]], p.ch.length + '편')).join('')}
       ${tocRow('s07', '상황별 케이스', '여행지에서 바로 꺼내 보는 14가지 장면', ['tab', 'cases'], CASES.length + '편')}
