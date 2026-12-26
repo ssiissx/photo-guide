@@ -293,13 +293,13 @@ function renderHome() {
   const PART_PIC = { p0: 'cover', p1: 'daylight', p2: 's13', p3: 'thirds_good', p4: 's01', p5: 's06' };
   const thumb = k => (SC[k] ? SC[k]() : CS[k].good()).replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ');
   const tocRow = (pic, t, d, go, c) => `<li><button type="button" data-${go[0]}="${go[1]}"><span class="th">${thumb(pic)}</span><span><b>${t}</b><small>${d}</small></span><em>${c}</em></button></li>`;
-  return `<figure class="hero">${SC.cover()}<div class="hud" aria-hidden="true"><span>사진 잘 찍는 법</span><span>1×</span></div><figcaption>해가 지기 20분 전, 측광에서 역광으로</figcaption></figure>
+  return `<figure class="hero">${SC.cover()}<div class="hud" aria-hidden="true"><span>GOLDEN HOUR</span><span>1×</span></div><figcaption>해가 지기 20분 전, 측광에서 역광으로</figcaption></figure>
     <h1 class="title">사진 잘 찍는 법</h1>
     <p class="lede-home">아이폰으로 떠나는 여행 사진. 빛·노출·구도·화각·색 이론 ${ORDER.length}편과 상황별 ${CASES.length}편.</p>
     <button type="button" class="shoot" data-go="${cont}"><span class="shutter"><i>${icon('player-play')}</i></span>
       <span><b>${cont === 'intro' ? '처음부터 읽기' : '이어서 읽기'}</b><small>${label(cont)}</small></span></button>
     <div class="roll"><p><span>읽은 편</span><b>${readCount} / ${TOTAL}</b></p><div class="cells" role="img" aria-label="${TOTAL}편 중 ${readCount}편 읽음">${cells}</div></div>
-    <aside class="note" style="margin-top:24px">
+    <aside class="note mission">
       <span class="note-k">오늘의 촬영 미션 · ${mission.title}</span>
       ${inline(mission.fix[0])}
       <button class="xlink" style="display:block;margin-top:12px;min-height:44px" data-go="${mission.id}">촬영 예시와 해설 보기 →</button>
